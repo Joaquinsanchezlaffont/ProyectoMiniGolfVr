@@ -10,7 +10,7 @@ Proyecto de Joaquín Sánchez Laffont (Unity) y Sebastián Ángel Warman (Blende
 4. Abrí `Assets/Scenes/Inicio.unity` y tocá **Play**.
 5. Tocá **JUGAR**. Podés entrar solo o elegir **JUGAR CON AMIGOS**, marcar **2, 3 o 4 jugadores** y tocar **COMENZAR**. Se comparte un visor.
 
-Para usar Quest Link en Windows, conectá el visor y activá Meta Horizon Link como runtime OpenXR en la app de la PC. Después reiniciá Unity. En VR, apuntá a **JUGAR** y apretá el gatillo, o acercá el índice y tocá el botón. En la pista, agarrá el mango con el grip (botón lateral); podés apoyar la otra mano un poco más abajo.
+Para usar Quest Link en Windows, conectá el visor y activá Meta Horizon Link como runtime OpenXR en la app de la PC. Después reiniciá Unity. En VR, apuntá a **JUGAR** y apretá el gatillo, o acercá el índice y tocá el botón. En la pista, acercá la mano al mango y agarralo con el grip (botón lateral); queda sujeto donde lo tomaste. Podés apoyar la otra mano un poco más abajo.
 
 ## En la pista
 
@@ -22,7 +22,7 @@ En solo, el reloj cuenta cuánto tardás en embocar. Con amigos, se turnan despu
 
 ## Probar los controles del tutorial
 
-1. Mové el stick izquierdo para caminar. Con el derecho hacia los costados girás; con el derecho hacia adelante apuntás el arco y al soltarlo te teletransportás. El botón **A** salta. Para preferir giros por pasos, desmarcá **Smooth Turn Enabled** en el **Right Controller** de la escena de la pista.
+1. Mové el stick izquierdo para caminar despacio. Con el derecho hacia los costados girás de a 30°; con el derecho hacia adelante apuntás el arco y al soltarlo te teletransportás. El botón **A** salta.
 2. Embocá usando una o dos manos. Para guardar el palo, acercá el mango al soporte de la salida y soltá ambos grips. La marca con una línea en el piso te trae al tee mirando al hoyo.
 3. A la derecha de la salida hay un mueble. Teletransportate al piso a su lado: podés tirar de la manija de la puerta y abrir el cajón hasta el tope. La ficha de arriba se desliza sobre la mesa; agarrala con ambas manos para cambiarle el tamaño o apretá el gatillo mientras la tenés agarrada para cambiarle el color. Es de práctica y no suma golpes.
 

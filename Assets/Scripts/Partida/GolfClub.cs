@@ -14,6 +14,7 @@ namespace MiniGolfVR
         [SerializeField, Min(FuerzaDelGolpe.VelocidadMinima)] private float velocidadMaxima = 2.5f;
 
         public float Fuerza { get; private set; }
+        private Transform jugador;
         private Vector3 posicionAnterior;
         private Vector3 velocidad;
         private bool agarrado;
@@ -33,18 +34,32 @@ namespace MiniGolfVR
 
         private void FixedUpdate()
         {
-            bool enLaMano = false;
+            Transform mano = null;
             foreach (var interactor in grab.interactorsSelecting)
-                if (!(interactor is XRSocketInteractor)) enLaMano = true;
-            if (enLaMano && !agarrado) listoDesde = Time.fixedTime + 0.18f;
+                if (!(interactor is XRSocketInteractor))
+                {
+                    mano = interactor.transform.root;
+                    break;
+                }
+            bool enLaMano = mano != null;
+            if (enLaMano && !agarrado)
+            {
+                jugador = mano;
+                posicionAnterior = jugador.InverseTransformPoint(head.position);
+                listoDesde = Time.fixedTime + 0.12f;
+            }
+            if (!enLaMano) jugador = null;
             // Al agarrarlo, el palo primero se acomoda a la mano.
             strikingCollider.enabled = enLaMano && Time.fixedTime >= listoDesde;
-            velocidad = strikingCollider.enabled && agarrado
-                ? Vector3.ProjectOnPlane((head.position - posicionAnterior) / Time.fixedDeltaTime, Vector3.up)
+            Vector3 posicionActual = jugador != null ? jugador.InverseTransformPoint(head.position) : head.position;
+            Vector3 movimiento = posicionActual - posicionAnterior;
+            // Caminar o teletransportarse con el palo no cuenta como un swing.
+            velocidad = strikingCollider.enabled && agarrado && movimiento.sqrMagnitude < 0.25f * 0.25f
+                ? Vector3.ProjectOnPlane(jugador.TransformDirection(movimiento / Time.fixedDeltaTime), Vector3.up)
                 : Vector3.zero;
             Fuerza = FuerzaDelGolpe.Medir(velocidad.magnitude, velocidadMaxima);
             if (!enLaMano || Fuerza == 0f) golpeDado = false;
-            posicionAnterior = head.position;
+            posicionAnterior = posicionActual;
             agarrado = enLaMano;
         }
 
