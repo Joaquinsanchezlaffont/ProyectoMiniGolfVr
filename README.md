@@ -8,22 +8,20 @@ Proyecto de Joaquín Sánchez Laffont (Unity) y Sebastián Ángel Warman (Blende
 2. En Unity Hub abrí la carpeta que contiene esas tres carpetas, con Unity **6000.5.1f1**.
 3. Esperá a que Unity importe los paquetes, los Starter Assets y el simulador. La primera vez puede tardar.
 4. Abrí `Assets/Scenes/Inicio.unity` y tocá **Play**.
-5. Tocá **JUGAR**. Podés entrar solo o elegir **JUGAR CON AMIGOS**, marcar **2, 3 o 4 jugadores** y tocar **COMENZAR**. Se comparte un visor.
+5. Tocá **JUGAR** y después **JUGAR SOLO** para entrar al hoyo.
 
-Para usar Quest Link en Windows, conectá el visor y activá Meta Horizon Link como runtime OpenXR en la app de la PC. Después reiniciá Unity. En VR, apuntá a **JUGAR** y apretá el gatillo, o acercá el índice y tocá el botón. En la pista, acercá la mano al mango y agarralo con el grip (botón lateral); queda sujeto donde lo tomaste. Podés apoyar la otra mano un poco más abajo.
+Para usar Quest Link en Windows, conectá el visor y activá Meta Horizon Link como runtime OpenXR en la app de la PC. Después reiniciá Unity. En VR, apuntá a **JUGAR** y apretá el gatillo, o acercá el índice y tocá el botón. La pelota aparece en la salida, delante del jugador. Agarrá el mango del palo con un grip y apoyá la otra mano más abajo con el otro grip. **Los golpes solo cuentan con las dos manos sujetando el palo**; soltando una podés acomodarlo sin tirar.
 
 ## En la pista
 
-El cartel al lado de la pelota muestra el turno, los golpes y el tiempo. La barra mide el movimiento horizontal del palo: al pegarle a la pelota queda visible el porcentaje que se usó para ese golpe.
+El cartel al lado de la pelota muestra los golpes, el tiempo y la fuerza. La barra mide el movimiento horizontal del palo: al pegarle a la pelota queda visible el porcentaje que se usó para ese golpe.
 
-En solo, el reloj cuenta cuánto tardás en embocar. Con amigos, se turnan después de cada tiro y cada jugador conserva la posición de su pelota. Cuando queda uno sin embocar, el reloj cambia a una cuenta de **1:00**. Si se vence, suma **5 golpes** a los que ya hizo. Al terminar el hoyo aparecen los resultados ordenados de menor a mayor; se puede empatar, volver al menú o jugar de vuelta.
-
-[Vista de las pantallas con puntajes de ejemplo](docs/Interfaz.png)
+El reloj cuenta cuánto tardás en embocar; no hay límite ni penalidad en esta partida individual. Cuando la pelota se detiene, podés pegarle de nuevo desde donde quedó. Al embocar se muestra el resultado y podés volver al menú o jugar de vuelta.
 
 ## Probar los controles del tutorial
 
 1. Mové el stick izquierdo para caminar despacio. Con el derecho hacia los costados girás de a 30°; con el derecho hacia adelante apuntás el arco y al soltarlo te teletransportás. El botón **A** salta.
-2. Embocá usando una o dos manos. Para guardar el palo, acercá el mango al soporte de la salida y soltá ambos grips. La marca con una línea en el piso te trae al tee mirando al hoyo.
+2. Embocá sosteniendo el palo con las dos manos. Para guardarlo, acercá el mango al soporte de la salida y soltá ambos grips. La marca con una línea en el piso te trae al tee mirando al hoyo.
 3. A la derecha de la salida hay un mueble. Teletransportate al piso a su lado: podés tirar de la manija de la puerta y abrir el cajón hasta el tope. La ficha de arriba se desliza sobre la mesa; agarrala con ambas manos para cambiarle el tamaño o apretá el gatillo mientras la tenés agarrada para cambiarle el color. Es de práctica y no suma golpes.
 
 Los capítulos de [Valem](https://www.youtube.com/watch?v=H8dWVlZKQu4) también comparan formas de agarrar objetos y muestran un panel con botones y un deslizador. Esos ejemplos ya vienen en `Assets/Samples/XR Interaction Toolkit/3.5.1/Starter Assets/DemoScene.unity`. Podés abrirla desde el editor; la partida sigue teniendo un solo hoyo. Para ver qué está leyendo cada botón en **Play**, abrí **Window → Analysis → XR Interaction Debugger** y elegí **Input Devices**.
@@ -35,7 +33,7 @@ Los capítulos de [Valem](https://www.youtube.com/watch?v=H8dWVlZKQu4) también 
 ## Escenas y archivos
 
 - `Assets/Scenes/Inicio.unity`: pantalla inicial.
-- `Assets/Scenes/MenuPrincipal.unity`: menú, selección de jugadores y resultados.
+- `Assets/Scenes/MenuPrincipal.unity`: menú individual y resultados.
 - `Assets/Scenes/MinigolfVR.unity`: pista gris, pelota, palo y un hoyo para probar VR.
 - `Assets/Scripts/Partida`: pelota, palo, reglas y turnos.
 - `Assets/Scripts/UI`: botones, marcador y resultados.
