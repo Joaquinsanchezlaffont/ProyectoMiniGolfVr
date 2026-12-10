@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 307}
   - component: {fileID: 4866284326557968335}
   - component: {fileID: 229744207694666941}
+  - component: {fileID: 316}
   m_Layer: 0
   m_Name: Palo
   m_TagString: Untagged
@@ -220,9 +221,11 @@ MonoBehaviour:
   m_ForceGravityOnDetach: 0
   m_RetainTransformParent: 1
   m_AttachPointCompatibilityMode: 0
-  m_StartingSingleGrabTransformers: []
-  m_StartingMultipleGrabTransformers: []
-  m_AddDefaultGrabTransformers: 1
+  m_StartingSingleGrabTransformers:
+  - {fileID: 316}
+  m_StartingMultipleGrabTransformers:
+  - {fileID: 316}
+  m_AddDefaultGrabTransformers: 0
   m_TrackScale: 0
 --- !u!114 &229744207694666941
 MonoBehaviour:
@@ -240,6 +243,22 @@ MonoBehaviour:
   strikingCollider: {fileID: 8252489222611279085}
   game: {fileID: 0}
   grab: {fileID: 4866284326557968335}
+--- !u!114 &316
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3947177253310768197}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0a1302d0d134fa8a2a5b3bf4aec3c20, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_PermittedDisplacementAxes: 7
+  m_TwoHandedRotationMode: 1
+  m_AllowOneHandedScaling: 0
+  m_AllowTwoHandedScaling: 0
 --- !u!1 &301
 GameObject:
   m_ObjectHideFlags: 0

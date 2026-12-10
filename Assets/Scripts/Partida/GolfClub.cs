@@ -35,22 +35,23 @@ namespace MiniGolfVR
         private void FixedUpdate()
         {
             Transform mano = null;
+            int manos = 0;
             foreach (var interactor in grab.interactorsSelecting)
                 if (!(interactor is XRSocketInteractor))
                 {
-                    mano = interactor.transform.root;
-                    break;
+                    if (mano == null) mano = interactor.transform.root;
+                    manos++;
                 }
-            bool enLaMano = mano != null;
-            if (enLaMano && !agarrado)
+            bool dosManos = manos >= 2;
+            if (dosManos && !agarrado)
             {
                 jugador = mano;
                 posicionAnterior = jugador.InverseTransformPoint(head.position);
                 listoDesde = Time.fixedTime + 0.12f;
             }
-            if (!enLaMano) jugador = null;
-            // Al agarrarlo, el palo primero se acomoda a la mano.
-            strikingCollider.enabled = enLaMano && Time.fixedTime >= listoDesde;
+            if (!dosManos) jugador = null;
+            // Una mano puede mover el palo, pero el golpe necesita las dos.
+            strikingCollider.enabled = dosManos && Time.fixedTime >= listoDesde;
             Vector3 posicionActual = jugador != null ? jugador.InverseTransformPoint(head.position) : head.position;
             Vector3 movimiento = posicionActual - posicionAnterior;
             // Caminar o teletransportarse con el palo no cuenta como un swing.
@@ -58,9 +59,9 @@ namespace MiniGolfVR
                 ? Vector3.ProjectOnPlane(jugador.TransformDirection(movimiento / Time.fixedDeltaTime), Vector3.up)
                 : Vector3.zero;
             Fuerza = FuerzaDelGolpe.Medir(velocidad.magnitude, velocidadMaxima);
-            if (!enLaMano || Fuerza == 0f) golpeDado = false;
+            if (!dosManos || Fuerza == 0f) golpeDado = false;
             posicionAnterior = posicionActual;
-            agarrado = enLaMano;
+            agarrado = dosManos;
         }
 
         private void OnTriggerEnter(Collider otro) => ProbarGolpe(otro);
