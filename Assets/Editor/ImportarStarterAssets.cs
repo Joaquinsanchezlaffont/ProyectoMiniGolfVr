@@ -1,6 +1,5 @@
 using System.IO;
 using UnityEditor;
-using UnityEditor.PackageManager;
 using UnityEditor.PackageManager.UI;
 
 // Son los recursos de los paquetes de Unity que usan las escenas guardadas.
@@ -20,7 +19,7 @@ public static class ImportarStarterAssets
         // TextMesh Pro se importa antes para que los Starter Assets encuentren su fuente.
         if (!File.Exists("Assets/TextMesh Pro/Resources/TMP Settings.asset"))
         {
-            var ugui = PackageInfo.FindForAssetPath("Packages/com.unity.ugui/package.json");
+            var ugui = UnityEditor.PackageManager.PackageInfo.FindForAssetPath("Packages/com.unity.ugui/package.json");
             if (ugui != null)
             {
                 string archivo = Path.Combine(ugui.resolvedPath, "Package Resources", "TMP Essential Resources.unitypackage");
