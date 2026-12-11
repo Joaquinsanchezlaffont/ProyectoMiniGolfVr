@@ -20,6 +20,7 @@ namespace MiniGolfVR
         private bool agarrado;
         private bool golpeDado;
         private float listoDesde;
+        private XRSocketInteractor soporte;
 
         private void Awake()
         {
@@ -30,6 +31,26 @@ namespace MiniGolfVR
                 return;
             }
             strikingCollider.enabled = false;
+        }
+
+        private void LateUpdate()
+        {
+            bool hayMano = false;
+            foreach (var interactor in grab.interactorsSelecting)
+            {
+                if (interactor is XRSocketInteractor socket) soporte = socket;
+                else hayMano = true;
+            }
+
+            // El soporte guarda el palo al soltarlo, pero no debe sujetarlo junto con las manos.
+            if (soporte == null) return;
+            if (hayMano && soporte.enabled) soporte.enabled = false;
+            else if (!hayMano && !soporte.enabled) soporte.enabled = true;
+        }
+
+        private void OnDisable()
+        {
+            if (soporte != null) soporte.enabled = true;
         }
 
         private void FixedUpdate()
