@@ -10,6 +10,8 @@ Proyecto de Joaquín Sánchez Laffont (Unity) y Sebastián Ángel Warman (Blende
 4. Abrí `Assets/Scenes/Inicio.unity` y tocá **Play**.
 5. Tocá **JUGAR** y después **JUGAR SOLO** para entrar al hoyo.
 
+Si la consola dice **Missing Prefab Asset: Jugador - XR Origin**, esperá a que termine **Compiling Scripts**. Después abrí **Window → Package Manager → XR Interaction Toolkit → Samples** e importá **Starter Assets** si todavía no aparece en `Assets/Samples`. Volvé a abrir `Assets/Scenes/Inicio.unity` desde Project. No guardes la escena mientras el jugador figure como prefab faltante.
+
 Para usar Quest Link en Windows, conectá el visor y activá Meta Horizon Link como runtime OpenXR en la app de la PC. Después reiniciá Unity. En VR, apuntá a **JUGAR** y apretá el gatillo, o acercá el índice y tocá el botón. La pelota aparece en la salida, delante del jugador. Agarrá el mango del palo con un grip y apoyá la otra mano más abajo con el otro grip. **Los golpes solo cuentan con las dos manos sujetando el palo**; soltando una podés acomodarlo sin tirar.
 
 ## En la pista

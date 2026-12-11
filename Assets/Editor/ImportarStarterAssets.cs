@@ -27,7 +27,16 @@ public static class ImportarStarterAssets
             }
         }
 
-        foreach (Sample ejemplo in Sample.FindByPackage("com.unity.xr.interaction.toolkit", "3.5.1"))
+        var paqueteXR = UnityEditor.PackageManager.PackageInfo.FindForAssetPath(
+            "Packages/com.unity.xr.interaction.toolkit/package.json");
+        if (paqueteXR == null)
+        {
+            // Al abrir un proyecto nuevo, Unity todavía puede estar descargando el paquete.
+            EditorApplication.delayCall += Importar;
+            return;
+        }
+
+        foreach (Sample ejemplo in Sample.FindByPackage(paqueteXR.name, paqueteXR.version))
         {
             bool seUsa = ejemplo.displayName == "Starter Assets" ||
                          ejemplo.displayName == "XR Interaction Simulator";
