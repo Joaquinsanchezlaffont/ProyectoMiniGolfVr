@@ -23,8 +23,7 @@ El reloj cuenta cuánto tardás en embocar; no hay límite ni penalidad en esta 
 ## Probar los controles del tutorial
 
 1. Mové el stick izquierdo para caminar despacio. Con el derecho hacia los costados girás de a 30°; con el derecho hacia adelante apuntás el arco y al soltarlo te teletransportás. El botón **A** salta.
-2. Embocá sosteniendo el palo con las dos manos. Para guardarlo, acercá el mango al soporte de la salida y soltá ambos grips. La marca con una línea en el piso te trae al tee mirando al hoyo.
-3. A la derecha de la salida hay un mueble. Teletransportate al piso a su lado: podés tirar de la manija de la puerta y abrir el cajón hasta el tope. La ficha de arriba se desliza sobre la mesa; agarrala con ambas manos para cambiarle el tamaño o apretá el gatillo mientras la tenés agarrada para cambiarle el color. Es de práctica y no suma golpes.
+2. Agarrá el palo con las dos manos y golpeá la pelota hacia el hoyo.
 
 Los capítulos de [Valem](https://www.youtube.com/watch?v=H8dWVlZKQu4) también comparan formas de agarrar objetos y muestran un panel con botones y un deslizador. Esos ejemplos ya vienen en `Assets/Samples/XR Interaction Toolkit/3.5.1/Starter Assets/DemoScene.unity`. Podés abrirla desde el editor; la partida sigue teniendo un solo hoyo. Para ver qué está leyendo cada botón en **Play**, abrí **Window → Analysis → XR Interaction Debugger** y elegí **Input Devices**.
 
