@@ -6,7 +6,11 @@ using UnityEditor.PackageManager.UI;
 [InitializeOnLoad]
 public static class ImportarStarterAssets
 {
-    static ImportarStarterAssets() => EditorApplication.delayCall += Importar;
+    static ImportarStarterAssets()
+    {
+        if (AssetDatabase.IsAssetImportWorkerProcess()) return;
+        EditorApplication.delayCall += Importar;
+    }
 
     private static void Importar()
     {

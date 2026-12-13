@@ -15,7 +15,12 @@ internal static class ConfigurarQuest
 {
     private const string LoaderName = "UnityEngine.XR.OpenXR.OpenXRLoader";
 
-    static ConfigurarQuest() => EditorApplication.delayCall += PrepareOnImport;
+    static ConfigurarQuest()
+    {
+        // Los workers importan archivos; no deben crear ajustes del proyecto.
+        if (AssetDatabase.IsAssetImportWorkerProcess()) return;
+        EditorApplication.delayCall += PrepareOnImport;
+    }
 
     private static void PrepareOnImport()
     {
