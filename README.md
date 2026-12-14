@@ -16,14 +16,14 @@ Para usar Quest Link en Windows, conectá el visor y activá Meta Horizon Link c
 
 ## En la pista
 
-El cartel al lado de la pelota muestra los golpes, el tiempo y la fuerza. La barra mide el movimiento horizontal del palo: al pegarle a la pelota queda visible el porcentaje que se usó para ese golpe.
+El cartel al lado de la pelota muestra los golpes, el tiempo y la fuerza. La barra tiene cinco casilleros (20, 40, 60, 80 y 100%) y también indica el porcentaje exacto. Mide la rapidez horizontal de la cabeza del palo; al pegarle queda visible la fuerza de ese golpe.
 
-El reloj cuenta cuánto tardás en embocar; no hay límite ni penalidad en esta partida individual. Cuando la pelota se detiene, podés pegarle de nuevo desde donde quedó. Al embocar se muestra el resultado y podés volver al menú o jugar de vuelta.
+El reloj cuenta cuánto tardás en embocar; no hay límite ni penalidad en esta partida individual. Cuando la pelota se detiene, aparecés al costado para pegarle de nuevo desde donde quedó. El visor conserva su altura y gira con tu cabeza. Si soltaste el palo, aparece cerca de la pelota. Al embocar se muestra el resultado y podés volver al menú o jugar de vuelta.
 
 ## Probar los controles del tutorial
 
-1. Mové el stick izquierdo para caminar despacio. Con el derecho hacia los costados girás de a 30°; con el derecho hacia adelante apuntás el arco y al soltarlo te teletransportás. El botón **A** salta.
-2. Agarrá el palo con las dos manos y golpeá la pelota hacia el hoyo.
+1. En el hoyo no hace falta caminar ni girar con los sticks. Al terminar un tiro el juego te lleva cerca de la pelota; podés mover la cabeza y las manos normalmente.
+2. Agarrá el mango con ambos grips. La segunda mano puede apoyarse más abajo. Apuntá moviendo la cabeza del palo hacia la dirección deseada y golpeá la pelota.
 
 Los capítulos de [Valem](https://www.youtube.com/watch?v=H8dWVlZKQu4) también comparan formas de agarrar objetos y muestran un panel con botones y un deslizador. Esos ejemplos ya vienen en `Assets/Samples/XR Interaction Toolkit/3.5.1/Starter Assets/DemoScene.unity`. Podés abrirla desde el editor; la partida sigue teniendo un solo hoyo. Para ver qué está leyendo cada botón en **Play**, abrí **Window → Analysis → XR Interaction Debugger** y elegí **Input Devices**.
 

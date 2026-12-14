@@ -16,9 +16,9 @@ class ReglasDelHoyo
 
     static void Main()
     {
-        Comprobar(FuerzaDelGolpe.Medir(0.34f, 2.5f) == 0f, "Un temblor de la mano no golpea");
-        Comprobar(FuerzaDelGolpe.Medir(1.25f, 2.5f) == 0.5f, "La mitad de velocidad da 50%");
-        Comprobar(FuerzaDelGolpe.Medir(2.5f, 2.5f) == 1f && FuerzaDelGolpe.Medir(5f, 2.5f) == 1f,
+        Comprobar(FuerzaDelGolpe.Medir(0.19f, 1.8f) == 0f, "Un temblor de la mano no golpea");
+        Comprobar(FuerzaDelGolpe.Medir(0.9f, 1.8f) == 0.5f, "La mitad de velocidad da 50%");
+        Comprobar(FuerzaDelGolpe.Medir(1.8f, 1.8f) == 1f && FuerzaDelGolpe.Medir(5f, 1.8f) == 1f,
             "Un golpe fuerte no supera el 100%");
         var solo = new PartidaHoyo(1, 0);
         solo.CerrarTiro(true, 0);
