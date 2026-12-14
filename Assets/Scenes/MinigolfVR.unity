@@ -153,6 +153,7 @@ MonoBehaviour:
   ball: {fileID: 994525143}
   palo: {fileID: 1832000001}
   jugador: {fileID: 1159865175}
+  piso: {fileID: 615446132}
   impulsoMaximo: 0.65
 --- !u!4 &20501802
 Transform:

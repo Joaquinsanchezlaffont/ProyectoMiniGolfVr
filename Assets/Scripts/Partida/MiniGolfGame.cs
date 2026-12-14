@@ -10,6 +10,7 @@ namespace MiniGolfVR
         [SerializeField] private GolfBall ball;
         [SerializeField] private GolfClub palo;
         [SerializeField] private MiniGolfRig jugador;
+        [SerializeField] private Collider piso;
         [SerializeField, Min(0.01f)] private float impulsoMaximo = 0.65f;
 
         private Vector3[] posiciones;
@@ -28,13 +29,14 @@ namespace MiniGolfVR
 
         private void Start()
         {
-            if (tee == null || cup == null || ball == null || palo == null || jugador == null)
+            if (tee == null || cup == null || ball == null || palo == null || jugador == null || piso == null)
             {
                 Debug.LogError("Falta asignar una referencia de la pista.", this);
                 enabled = false;
                 return;
             }
             Partida = new PartidaHoyo(SesionMinigolf.Jugadores, Ahora);
+            jugador.LimitarAlPiso(piso.bounds);
             posiciones = new Vector3[Partida.Jugadores];
             for (int i = 0; i < posiciones.Length; i++) posiciones[i] = tee.position;
 
