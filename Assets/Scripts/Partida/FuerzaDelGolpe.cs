@@ -4,7 +4,7 @@ namespace MiniGolfVR
 {
     public static class FuerzaDelGolpe
     {
-        public const float VelocidadMinima = 0.35f;
+        public const float VelocidadMinima = 0.2f;
 
         // 0 es reposo. 1 equivale al impulso máximo de la pelota.
         public static float Medir(float rapidez, float maxima)

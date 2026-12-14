@@ -11,7 +11,7 @@ namespace MiniGolfVR
         [SerializeField] private Collider strikingCollider;
         [SerializeField] private MiniGolfGame game;
         [SerializeField] private XRGrabInteractable grab;
-        [SerializeField, Min(FuerzaDelGolpe.VelocidadMinima)] private float velocidadMaxima = 2.5f;
+        [SerializeField, Min(FuerzaDelGolpe.VelocidadMinima)] private float velocidadMaxima = 1.8f;
 
         public float Fuerza { get; private set; }
         private Transform jugador;
@@ -51,6 +51,21 @@ namespace MiniGolfVR
         private void OnDisable()
         {
             if (soporte != null) soporte.enabled = true;
+        }
+
+        public void RecolocarCercaDe(Vector3 pelota, float lado)
+        {
+            // Si lo tiene en la mano, el palo acompaña al jugador al teletransportarse.
+            foreach (var interactor in grab.interactorsSelecting)
+                if (!(interactor is XRSocketInteractor)) return;
+
+            strikingCollider.enabled = false;
+            transform.SetPositionAndRotation(
+                pelota + new Vector3(lado * 0.55f, 0.75f, -0.08f),
+                Quaternion.identity);
+            posicionAnterior = head.position;
+            Fuerza = 0f;
+            golpeDado = false;
         }
 
         private void FixedUpdate()

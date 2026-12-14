@@ -6,19 +6,19 @@ namespace MiniGolfVR
     public sealed class MiniGolfRig : MonoBehaviour
     {
         [SerializeField] private Transform head;
-        private void Awake() => UseFloorTracking();
+        private XROrigin origin;
 
-        private void UseFloorTracking()
+        private void Awake()
         {
-            XROrigin origin = GetComponent<XROrigin>();
-            if (origin == null) return;
-            origin.RequestedTrackingOriginMode = XROrigin.TrackingOriginMode.Floor;
-            if (head != null)
-            {
-                head.localPosition = Vector3.zero;
-                head.localRotation = Quaternion.identity;
-            }
-            // El visor ya indica su altura cuando usamos el modo Floor.
+            origin = GetComponent<XROrigin>();
+            if (origin != null) origin.RequestedTrackingOriginMode = XROrigin.TrackingOriginMode.Floor;
+        }
+
+        public void MoverJuntoALaPelota(Vector3 lugar)
+        {
+            if (origin == null || head == null) return;
+            // Movemos el espacio de juego, no la cámara que sigue al visor.
+            origin.MoveCameraToWorldLocation(new Vector3(lugar.x, head.position.y, lugar.z));
         }
     }
 }

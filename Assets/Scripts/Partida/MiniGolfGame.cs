@@ -9,6 +9,7 @@ namespace MiniGolfVR
         [SerializeField] private HoleCup cup;
         [SerializeField] private GolfBall ball;
         [SerializeField] private GolfClub palo;
+        [SerializeField] private MiniGolfRig jugador;
         [SerializeField, Min(0.01f)] private float impulsoMaximo = 0.65f;
 
         private Vector3[] posiciones;
@@ -27,7 +28,7 @@ namespace MiniGolfVR
 
         private void Start()
         {
-            if (tee == null || cup == null || ball == null || palo == null)
+            if (tee == null || cup == null || ball == null || palo == null || jugador == null)
             {
                 Debug.LogError("Falta asignar una referencia de la pista.", this);
                 enabled = false;
@@ -39,7 +40,7 @@ namespace MiniGolfVR
 
             // El mango sirve para agarrar el palo. La cabeza es la que golpea la pelota.
             Physics.IgnoreCollision(palo.GetComponent<CapsuleCollider>(), ball.GetComponent<SphereCollider>());
-            PrepararTurno();
+            PrepararTurno(false);
         }
 
         private void Update()
@@ -95,14 +96,25 @@ namespace MiniGolfVR
         private void CerrarTiro(bool entro)
         {
             Partida.CerrarTiro(entro, Ahora);
-            if (!Partida.Terminada) PrepararTurno();
+            if (!Partida.Terminada) PrepararTurno(true);
         }
 
-        private void PrepararTurno()
+        private void PrepararTurno(bool moverJugador)
         {
             ball.ResetAt(InicioDelTiro);
             tiempoQuieta = 0f;
             habilitarGolpe = Ahora + 0.45;
+            if (!moverJugador) return;
+
+            // La pista es angosta: elegir el lado que queda hacia el centro.
+            Vector3 pelota = InicioDelTiro;
+            float lado = pelota.x >= 0f ? -1f : 1f;
+            Vector3 lugar = new Vector3(
+                Mathf.Clamp(pelota.x + lado * 0.7f, -1f, 1f),
+                0f,
+                Mathf.Clamp(pelota.z - 0.3f, -3.15f, 3.15f));
+            jugador.MoverJuntoALaPelota(lugar);
+            palo.RecolocarCercaDe(pelota, lado);
         }
     }
 }

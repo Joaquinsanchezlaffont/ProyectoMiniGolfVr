@@ -8,7 +8,11 @@ namespace MiniGolfVR
         [SerializeField] private MiniGolfGame juego;
         [SerializeField] private Transform visor;
         [SerializeField] private Text turno, golpes, tituloReloj, reloj, tituloFuerza, porcentaje;
-        [SerializeField] private RectTransform relleno;
+        [SerializeField] private Image[] casilleros;
+
+        private readonly int[] nivelesFuerza = { 20, 40, 60, 80, 100 };
+        private static readonly Color Apagado = new Color32(79, 96, 82, 255);
+        private static readonly Color Encendido = new Color32(151, 229, 125, 255);
 
         private int jugadorAnterior = -1, golpesAnteriores = -1, segundoAnterior = -1, fuerzaAnterior = -1;
         private bool cuentaAtras, ultimoGolpe;
@@ -55,7 +59,8 @@ namespace MiniGolfVR
             {
                 fuerzaAnterior = fuerza;
                 porcentaje.text = $"{fuerza}%";
-                relleno.anchorMax = new Vector2(fuerza / 100f, 1f);
+                for (int i = 0; i < casilleros.Length && i < nivelesFuerza.Length; i++)
+                    casilleros[i].color = fuerza >= nivelesFuerza[i] ? Encendido : Apagado;
             }
             if (ultimoGolpe != juego.MuestraUltimoGolpe)
             {
