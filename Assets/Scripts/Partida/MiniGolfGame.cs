@@ -21,6 +21,7 @@ namespace MiniGolfVR
         public PartidaHoyo Partida { get; private set; }
         public Vector3 InicioDelTiro => posiciones[Partida.Turno];
         public int GolpesRegistrados { get; private set; }
+        public float FuerzaActual => palo != null ? palo.Fuerza : 0f;
         public float FuerzaUltimoGolpe => fuerzaDelTiro;
         private static double Ahora => Time.realtimeSinceStartupAsDouble;
 
