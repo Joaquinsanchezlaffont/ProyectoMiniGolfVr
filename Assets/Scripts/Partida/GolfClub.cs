@@ -16,6 +16,7 @@ namespace MiniGolfVR
         public float Fuerza { get; private set; }
         private Transform jugador;
         private Vector3 posicionAnterior;
+        private Vector3 cabezaAnterior;
         private Vector3 velocidad;
         private bool agarrado;
         private bool golpeDado;
@@ -31,6 +32,7 @@ namespace MiniGolfVR
                 return;
             }
             strikingCollider.enabled = false;
+            cabezaAnterior = head.position;
         }
 
         private void LateUpdate()
@@ -43,14 +45,19 @@ namespace MiniGolfVR
             }
 
             // El soporte guarda el palo al soltarlo, pero no debe sujetarlo junto con las manos.
-            if (soporte == null) return;
-            if (hayMano && soporte.enabled) soporte.enabled = false;
-            else if (!hayMano && !soporte.enabled) soporte.enabled = true;
+            if (soporte != null)
+            {
+                if (hayMano && soporte.enabled) soporte.enabled = false;
+                else if (!hayMano && !soporte.enabled) soporte.enabled = true;
+            }
+
+            MedirGolpe();
         }
 
         private void OnDisable()
         {
             if (soporte != null) soporte.enabled = true;
+            if (strikingCollider != null) strikingCollider.enabled = false;
         }
 
         public void RecolocarCercaDe(Vector3 pelota, float lado)
@@ -61,14 +68,15 @@ namespace MiniGolfVR
 
             strikingCollider.enabled = false;
             transform.SetPositionAndRotation(
-                pelota + new Vector3(lado * 0.55f, 0.75f, -0.08f),
+                pelota + new Vector3(lado * 0.42f, 0.88f, -0.08f),
                 Quaternion.identity);
             posicionAnterior = head.position;
+            cabezaAnterior = head.position;
             Fuerza = 0f;
             golpeDado = false;
         }
 
-        private void FixedUpdate()
+        private void MedirGolpe()
         {
             Transform mano = null;
             int manos = 0;
@@ -83,20 +91,26 @@ namespace MiniGolfVR
             {
                 jugador = mano;
                 posicionAnterior = jugador.InverseTransformPoint(head.position);
-                listoDesde = Time.fixedTime + 0.12f;
+                cabezaAnterior = head.position;
+                listoDesde = Time.time + 0.12f;
             }
             if (!dosManos) jugador = null;
             // Una mano puede mover el palo, pero el golpe necesita las dos.
-            strikingCollider.enabled = dosManos && Time.fixedTime >= listoDesde;
+            strikingCollider.enabled = dosManos && Time.time >= listoDesde;
             Vector3 posicionActual = jugador != null ? jugador.InverseTransformPoint(head.position) : head.position;
             Vector3 movimiento = posicionActual - posicionAnterior;
             // Caminar o teletransportarse con el palo no cuenta como un swing.
-            velocidad = strikingCollider.enabled && agarrado && movimiento.sqrMagnitude < 0.25f * 0.25f
-                ? Vector3.ProjectOnPlane(jugador.TransformDirection(movimiento / Time.fixedDeltaTime), Vector3.up)
+            velocidad = strikingCollider.enabled && agarrado && movimiento.sqrMagnitude < 0.35f * 0.35f
+                ? Vector3.ProjectOnPlane(jugador.TransformDirection(movimiento / Mathf.Max(Time.deltaTime, 0.001f)), Vector3.up)
                 : Vector3.zero;
             Fuerza = FuerzaDelGolpe.Medir(velocidad.magnitude, velocidadMaxima);
             if (!dosManos || Fuerza == 0f) golpeDado = false;
+            // La cabeza puede atravesar la pelota entre dos pasos de física en VR.
+            // Revisamos todo el recorrido del cuadro, además del trigger.
+            if (!golpeDado && Fuerza > 0f && game != null)
+                golpeDado = game.TryStrikeCerca(cabezaAnterior, head.position, velocidad, Fuerza);
             posicionAnterior = posicionActual;
+            cabezaAnterior = head.position;
             agarrado = dosManos;
         }
 
