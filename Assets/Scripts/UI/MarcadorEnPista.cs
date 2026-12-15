@@ -12,7 +12,7 @@ namespace MiniGolfVR
 
         private readonly int[] nivelesFuerza = { 20, 40, 60, 80, 100 };
 
-        private int jugadorAnterior = -1, golpesAnteriores = -1, segundoAnterior = -1, golpeMostrado;
+        private int jugadorAnterior = -1, golpesAnteriores = -1, segundoAnterior = -1, fuerzaMostrada = -1;
         private bool cuentaAtras;
         private static readonly Color ColorDelMinuto = new Color32(255, 205, 106, 255);
         private static readonly Color ColorDeAviso = new Color32(255, 162, 143, 255);
@@ -47,10 +47,15 @@ namespace MiniGolfVR
                 golpesAnteriores = cantidadGolpes;
                 golpes.text = $"Golpes: {cantidadGolpes}";
             }
-            if (juego.GolpesRegistrados != golpeMostrado)
+            // Mientras mueve el palo muestra la fuerza de ese movimiento.
+            // Cuando deja de moverlo, queda visible la fuerza del último golpe.
+            int fuerza = juego.FuerzaActual > 0f
+                ? Mathf.RoundToInt(juego.FuerzaActual * 100f)
+                : Mathf.RoundToInt(juego.FuerzaUltimoGolpe * 100f);
+            if (fuerza != fuerzaMostrada)
             {
-                golpeMostrado = juego.GolpesRegistrados;
-                MostrarFuerza(Mathf.RoundToInt(juego.FuerzaUltimoGolpe * 100f));
+                fuerzaMostrada = fuerza;
+                MostrarFuerza(fuerza);
             }
 
             double ahora = Time.realtimeSinceStartupAsDouble;
