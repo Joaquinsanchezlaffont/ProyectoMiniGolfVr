@@ -64,6 +64,23 @@ namespace MiniGolfVR
             return true;
         }
 
+        public bool TryStrikeCerca(Vector3 desde, Vector3 hasta, Vector3 direccion, float fuerza)
+        {
+            if (ball == null || Partida == null || Partida.TiroEnCurso) return false;
+            Vector3 recorrido = hasta - desde;
+            float largoCuadrado = recorrido.sqrMagnitude;
+            if (largoCuadrado < 0.000001f) return false;
+
+            Vector3 centro = ball.Body.position;
+            float paso = Mathf.Clamp01(Vector3.Dot(centro - desde, recorrido) / largoCuadrado);
+            Vector3 puntoCercano = desde + recorrido * paso;
+            float radioPelota = ball.GetComponent<SphereCollider>().radius * ball.transform.lossyScale.x;
+            float alcanceCabeza = radioPelota + 0.15f;
+            if ((puntoCercano - centro).sqrMagnitude > alcanceCabeza * alcanceCabeza) return false;
+
+            return TryStrike(ball, direccion, fuerza);
+        }
+
         private void FixedUpdate()
         {
             if (Partida == null || !Partida.TiroEnCurso) return;
@@ -108,9 +125,9 @@ namespace MiniGolfVR
             Vector3 pelota = InicioDelTiro;
             float lado = pelota.x >= 0f ? -1f : 1f;
             Vector3 lugar = new Vector3(
-                Mathf.Clamp(pelota.x + lado * 0.7f, -1f, 1f),
+                Mathf.Clamp(pelota.x + lado * 0.48f, -1f, 1f),
                 0f,
-                Mathf.Clamp(pelota.z - 0.3f, -3.15f, 3.15f));
+                Mathf.Clamp(pelota.z - 0.16f, -3.15f, 3.15f));
             jugador.MoverJuntoALaPelota(lugar);
             palo.RecolocarCercaDe(pelota, lado);
         }
