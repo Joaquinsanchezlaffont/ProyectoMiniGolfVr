@@ -18,6 +18,8 @@ namespace MiniGolfVR
         private Vector3 posicionAnterior;
         private Vector3 cabezaAnterior;
         private Vector3 velocidad;
+        private Vector3 velocidadSuavizada;
+        private float ultimoAvance;
         private bool agarrado;
         private bool golpeDado;
         private float listoDesde;
@@ -73,6 +75,8 @@ namespace MiniGolfVR
             posicionAnterior = head.position;
             cabezaAnterior = head.position;
             Fuerza = 0f;
+            velocidadSuavizada = Vector3.zero;
+            ultimoAvance = 0f;
             golpeDado = false;
         }
 
@@ -92,6 +96,8 @@ namespace MiniGolfVR
                 jugador = mano;
                 posicionAnterior = jugador.InverseTransformPoint(head.position);
                 cabezaAnterior = head.position;
+                velocidadSuavizada = Vector3.zero;
+                Fuerza = 0f;
                 listoDesde = Time.time + 0.12f;
             }
             if (!dosManos) jugador = null;
@@ -103,11 +109,26 @@ namespace MiniGolfVR
             velocidad = strikingCollider.enabled && agarrado && movimiento.sqrMagnitude < 0.35f * 0.35f
                 ? Vector3.ProjectOnPlane(jugador.TransformDirection(movimiento / Mathf.Max(Time.deltaTime, 0.001f)), Vector3.up)
                 : Vector3.zero;
-            Fuerza = FuerzaDelGolpe.Medir(velocidad.magnitude, velocidadMaxima);
+            float suavizado = 1f - Mathf.Exp(-Time.deltaTime / 0.035f);
+            velocidadSuavizada = Vector3.Lerp(velocidadSuavizada, velocidad, suavizado);
+            bool avanzando = strikingCollider.enabled && game != null
+                && game.PaloCercaDeLaPelota(cabezaAnterior, velocidad)
+                && FuerzaDelGolpe.Medir(velocidad.magnitude, velocidadMaxima) > 0f;
+            if (avanzando)
+            {
+                ultimoAvance = Time.time;
+                // En un mismo swing no bajan las casillas por pequeñas variaciones del tracking.
+                Fuerza = Mathf.Max(Fuerza, FuerzaDelGolpe.Medir(velocidadSuavizada.magnitude, velocidadMaxima));
+            }
+            else if (!dosManos || Time.time - ultimoAvance > 0.15f)
+            {
+                Fuerza = 0f;
+                if (!dosManos) velocidadSuavizada = Vector3.zero;
+            }
             if (!dosManos || Fuerza == 0f) golpeDado = false;
             // La cabeza puede atravesar la pelota entre dos pasos de física en VR.
             // Revisamos todo el recorrido del cuadro, además del trigger.
-            if (!golpeDado && Fuerza > 0f && game != null)
+            if (!golpeDado && avanzando)
                 golpeDado = game.TryStrikeCerca(cabezaAnterior, head.position, velocidad, Fuerza);
             posicionAnterior = posicionActual;
             cabezaAnterior = head.position;
@@ -121,7 +142,7 @@ namespace MiniGolfVR
         {
             if (!agarrado || golpeDado || Fuerza <= 0f || game == null) return;
             if (otro.TryGetComponent(out GolfBall pelota))
-                golpeDado = game.TryStrike(pelota, velocidad, Fuerza);
+                golpeDado = game.TryStrikeCerca(cabezaAnterior, head.position, velocidad, Fuerza);
         }
     }
 }
