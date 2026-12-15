@@ -16,7 +16,7 @@ Para usar Quest Link en Windows, conectá el visor y activá Meta Horizon Link c
 
 ## En la pista
 
-El cartel al lado de la pelota muestra los golpes, el tiempo y la fuerza. La barra tiene cinco casilleros (20, 40, 60, 80 y 100%) y también indica el porcentaje exacto. Mide la rapidez horizontal de la cabeza del palo; al pegarle queda visible la fuerza de ese golpe.
+El cartel al lado de la pelota muestra los golpes, el tiempo y la fuerza. La barra tiene cinco casilleros (20, 40, 60, 80 y 100%) y también indica el porcentaje exacto. Cada casillero es un objeto que se activa según la fuerza del golpe: con 60% se activan 20, 40 y 60. Los casilleros se actualizan al golpear y quedan así hasta el siguiente tiro.
 
 El reloj cuenta cuánto tardás en embocar; no hay límite ni penalidad en esta partida individual. Cuando la pelota se detiene, aparecés al costado para pegarle de nuevo desde donde quedó. El visor conserva su altura y gira con tu cabeza. El piso tiene un límite para que no salgas de la escena al moverte físicamente. Si soltaste el palo, aparece cerca de la pelota. Al embocar se muestra el resultado y podés volver al menú o jugar de vuelta.
 

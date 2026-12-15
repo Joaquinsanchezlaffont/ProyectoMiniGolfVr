@@ -8,16 +8,21 @@ namespace MiniGolfVR
         [SerializeField] private MiniGolfGame juego;
         [SerializeField] private Transform visor;
         [SerializeField] private Text turno, golpes, tituloReloj, reloj, tituloFuerza, porcentaje;
-        [SerializeField] private Image[] casilleros;
+        [SerializeField] private GameObject[] casilleros;
 
         private readonly int[] nivelesFuerza = { 20, 40, 60, 80, 100 };
-        private static readonly Color Apagado = new Color32(79, 96, 82, 255);
-        private static readonly Color Encendido = new Color32(151, 229, 125, 255);
 
-        private int jugadorAnterior = -1, golpesAnteriores = -1, segundoAnterior = -1, fuerzaAnterior = -1;
-        private bool cuentaAtras, ultimoGolpe;
+        private int jugadorAnterior = -1, golpesAnteriores = -1, segundoAnterior = -1, golpeMostrado;
+        private bool cuentaAtras;
         private static readonly Color ColorDelMinuto = new Color32(255, 205, 106, 255);
         private static readonly Color ColorDeAviso = new Color32(255, 162, 143, 255);
+
+        private void Awake()
+        {
+            for (int i = 0; i < casilleros.Length; i++) casilleros[i].SetActive(false);
+            porcentaje.text = "0%";
+            tituloFuerza.text = "Fuerza del golpe";
+        }
 
         private void LateUpdate()
         {
@@ -32,6 +37,7 @@ namespace MiniGolfVR
             if (partida.Turno != jugadorAnterior)
             {
                 jugadorAnterior = partida.Turno;
+                golpesAnteriores = -1;
                 turno.text = partida.Jugadores == 1 ? "Individual" :
                     $"Turno: jugador {partida.Turno + 1} de {partida.Jugadores}";
             }
@@ -40,6 +46,11 @@ namespace MiniGolfVR
             {
                 golpesAnteriores = cantidadGolpes;
                 golpes.text = $"Golpes: {cantidadGolpes}";
+            }
+            if (juego.GolpesRegistrados != golpeMostrado)
+            {
+                golpeMostrado = juego.GolpesRegistrados;
+                MostrarFuerza(Mathf.RoundToInt(juego.FuerzaUltimoGolpe * 100f));
             }
 
             double ahora = Time.realtimeSinceStartupAsDouble;
@@ -53,20 +64,13 @@ namespace MiniGolfVR
                 reloj.text = $"{segundos / 60}:{segundos % 60:00}";
                 reloj.color = quedanDiez ? ColorDeAviso : cuentaAtras ? ColorDelMinuto : Color.white;
             }
+        }
 
-            int fuerza = Mathf.RoundToInt(juego.Fuerza * 100f);
-            if (fuerza != fuerzaAnterior)
-            {
-                fuerzaAnterior = fuerza;
-                porcentaje.text = $"{fuerza}%";
-                for (int i = 0; i < casilleros.Length && i < nivelesFuerza.Length; i++)
-                    casilleros[i].color = fuerza >= nivelesFuerza[i] ? Encendido : Apagado;
-            }
-            if (ultimoGolpe != juego.MuestraUltimoGolpe)
-            {
-                ultimoGolpe = juego.MuestraUltimoGolpe;
-                tituloFuerza.text = ultimoGolpe ? "Último golpe" : "Fuerza del palo";
-            }
+        private void MostrarFuerza(int fuerza)
+        {
+            porcentaje.text = $"{fuerza}%";
+            for (int i = 0; i < casilleros.Length && i < nivelesFuerza.Length; i++)
+                casilleros[i].SetActive(fuerza >= nivelesFuerza[i]);
         }
     }
 }

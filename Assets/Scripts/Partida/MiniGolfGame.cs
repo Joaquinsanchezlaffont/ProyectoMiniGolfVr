@@ -17,14 +17,11 @@ namespace MiniGolfVR
         private float tiempoQuieta;
         private double habilitarGolpe;
         private float fuerzaDelTiro;
-        private int ultimoJugador = -1;
-        private double mostrarGolpeHasta;
 
         public PartidaHoyo Partida { get; private set; }
         public Vector3 InicioDelTiro => posiciones[Partida.Turno];
-        public bool MuestraUltimoGolpe => Partida.TiroEnCurso ||
-            (Partida.Turno == ultimoJugador && Ahora < mostrarGolpeHasta);
-        public float Fuerza => MuestraUltimoGolpe ? fuerzaDelTiro : palo.Fuerza;
+        public int GolpesRegistrados { get; private set; }
+        public float FuerzaUltimoGolpe => fuerzaDelTiro;
         private static double Ahora => Time.realtimeSinceStartupAsDouble;
 
         private void Start()
@@ -61,8 +58,7 @@ namespace MiniGolfVR
             if (direccion.sqrMagnitude < 0.0001f || !Partida.AnotarGolpe(Ahora)) return false;
 
             fuerzaDelTiro = Mathf.Clamp01(fuerza);
-            ultimoJugador = Partida.Turno;
-            mostrarGolpeHasta = Ahora + 1;
+            GolpesRegistrados++;
             ball.Golpear(direccion.normalized * (fuerzaDelTiro * impulsoMaximo));
             tiempoQuieta = 0f;
             return true;
