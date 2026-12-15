@@ -5,24 +5,19 @@ namespace MiniGolfVR
     [RequireComponent(typeof(Canvas))]
     public class PanelFrenteAlJugador : MonoBehaviour
     {
-        private int cuadros;
-
         private void LateUpdate()
         {
             Camera camara = GetComponent<Canvas>().worldCamera;
             if (camara == null) return;
             Transform cabeza = camara.transform;
-            Vector3 frente = Vector3.ProjectOnPlane(cabeza.forward, Vector3.up).normalized;
-            if (frente.sqrMagnitude < 0.1f) frente = cabeza.forward;
 
-            // Se acomoda frente al visor al cargar la escena y luego queda quieto
-            // para que se pueda tocar el botón sin que se aleje de la mano.
-            transform.SetParent(null, true);
-            transform.SetPositionAndRotation(cabeza.position + frente * 0.62f - Vector3.up * 0.12f,
-                Quaternion.LookRotation(frente, Vector3.up));
-            transform.localScale = Vector3.one * 0.00038f;
-            cuadros++;
-            if (cuadros >= 20) enabled = false;
+            // El menú viaja con el visor: si cambia la altura del tracking,
+            // sigue frente a los ojos y queda a medio metro de las manos.
+            if (transform.parent != cabeza) transform.SetParent(cabeza, false);
+            transform.localPosition = new Vector3(0f, -0.06f, 0.5f);
+            transform.localRotation = Quaternion.identity;
+            transform.localScale = Vector3.one * 0.0004f;
+            enabled = false;
         }
     }
 }
