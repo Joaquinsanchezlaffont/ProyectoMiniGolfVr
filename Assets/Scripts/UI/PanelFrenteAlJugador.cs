@@ -1,27 +1,28 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.InputSystem.XR;
 
 namespace MiniGolfVR
 {
     [RequireComponent(typeof(Canvas))]
     public class PanelFrenteAlJugador : MonoBehaviour
     {
+        private int cuadros;
+
         private void LateUpdate()
         {
-            var visor = InputSystem.GetDevice<XRHMD>();
-            if (visor == null || !visor.isTracked.isPressed) return;
-
-            Transform cabeza = GetComponent<Canvas>().worldCamera.transform;
+            Camera camara = GetComponent<Canvas>().worldCamera;
+            if (camara == null) return;
+            Transform cabeza = camara.transform;
             Vector3 frente = Vector3.ProjectOnPlane(cabeza.forward, Vector3.up).normalized;
-            if (frente.sqrMagnitude < 0.1f) return;
+            if (frente.sqrMagnitude < 0.1f) frente = cabeza.forward;
 
-            // El menú queda al alcance del índice y no se escapa al acercar la cara.
+            // Se acomoda frente al visor al cargar la escena y luego queda quieto
+            // para que se pueda tocar el botón sin que se aleje de la mano.
             transform.SetParent(null, true);
-            transform.SetPositionAndRotation(cabeza.position + frente * 0.55f - Vector3.up * 0.12f,
+            transform.SetPositionAndRotation(cabeza.position + frente * 0.62f - Vector3.up * 0.12f,
                 Quaternion.LookRotation(frente, Vector3.up));
-            transform.localScale = Vector3.one * 0.00042f;
-            enabled = false;
+            transform.localScale = Vector3.one * 0.00038f;
+            cuadros++;
+            if (cuadros >= 20) enabled = false;
         }
     }
 }
